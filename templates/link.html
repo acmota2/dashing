@@ -1,6 +1,6 @@
 <a href="{{ link.link }}" class="util-link-anchor">
   <article class="util-link link-button">
-    <img src="{{ link.icon }}" class="icon" />
+    <img src="{{ link.icon }}" class="icon" onerror="this.onerror=null; this.src='/assets/fallback-icon.svg'" />
     <p>{{ link.name }}</p>
   </article>
 </a>
