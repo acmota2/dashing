@@ -6,6 +6,7 @@ use axum::{
     response::{Form, Html, IntoResponse},
 };
 use minijinja::context;
+use minijinja::value::Serde;
 use serde::Deserialize;
 use serde_json::{json, to_string_pretty};
 
@@ -16,7 +17,7 @@ pub async fn root(State(state): State<Arc<AppState>>) -> Html<String> {
     let config = state.config.read().await;
     Html(
         index
-            .render(context! { server_name => config.server_name, is_home_route => true })
+            .render(context! { server_name => config.server_name.clone(), is_home_route => true })
             .unwrap(),
     )
 }
@@ -26,7 +27,7 @@ pub async fn icons(State(state): State<Arc<AppState>>) -> Html<String> {
     let config = state.config.read().await;
     Html(
         icons
-            .render(context! { sections => config.sections })
+            .render(context! { sections => Serde(&config.sections) })
             .unwrap(),
     )
 }
@@ -34,7 +35,7 @@ pub async fn icons(State(state): State<Arc<AppState>>) -> Html<String> {
 pub async fn links(State(state): State<Arc<AppState>>) -> Html<String> {
     let links = state.environment.get_template("links.html").unwrap();
     let config = state.config.read().await;
-    Html(links.render(context! { links => config.links }).unwrap())
+    Html(links.render(context! { links => Serde(&config.links) }).unwrap())
 }
 
 pub async fn settings(State(state): State<Arc<AppState>>) -> Html<String> {
@@ -43,7 +44,7 @@ pub async fn settings(State(state): State<Arc<AppState>>) -> Html<String> {
     let config_json = json!(*config);
     Html(
         settings
-            .render(context! { json_content => to_string_pretty(&config_json).unwrap(), is_home_route => false, server_name => config.server_name })
+            .render(context! { json_content => to_string_pretty(&config_json).unwrap(), is_home_route => false, server_name => config.server_name.clone() })
             .unwrap(),
     )
 }
