@@ -6,6 +6,7 @@ use axum::{
     routing::{get, post},
 };
 use config::{AppState, ServerConfig};
+use chrono::{Datelike, Utc};
 use minijinja::Environment;
 use std::sync::Arc;
 use tower_http::services::ServeDir;
@@ -27,6 +28,7 @@ async fn main() {
 
     let mut environment = Environment::new();
     minijinja_embed::load_templates!(&mut environment);
+    environment.add_function("current_year", || Utc::now().year().to_string());
     let assets =
         ServeDir::new(std::env::var("ASSETS_PATH").unwrap_or_else(|_| "/assets".to_string()));
 
@@ -40,10 +42,11 @@ async fn main() {
 
     let app = Router::new()
         .route("/", get(routes::root))
-        .route("/utils", get(routes::icons))
+        .route("/healthz", get(routes::health))
         .route("/links", get(routes::links))
-        .route("/settings", get(routes::settings))
         .route("/save-settings", post(routes::save_settings))
+        .route("/settings", get(routes::settings))
+        .route("/utils", get(routes::icons))
         .nest_service("/assets", assets)
         .with_state(Arc::new(AppState::new(environment, config, &config_path)));
 
