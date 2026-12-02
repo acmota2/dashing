@@ -3,7 +3,7 @@ use std::sync::Arc;
 use axum::{
     extract::State,
     http::StatusCode,
-    response::{Form, Html, IntoResponse},
+    response::{Form, Html, IntoResponse, Json},
 };
 use minijinja::context;
 use minijinja::value::Serde;
@@ -11,6 +11,10 @@ use serde::Deserialize;
 use serde_json::{json, to_string_pretty};
 
 use crate::config::{AppState, ServerConfig};
+
+pub async fn health() -> Json<serde_json::Value> {
+    Json(serde_json::json!({"status": "ok"}))
+}
 
 pub async fn root(State(state): State<Arc<AppState>>) -> Html<String> {
     let index = state.environment.get_template("index.html").unwrap();
@@ -35,7 +39,11 @@ pub async fn icons(State(state): State<Arc<AppState>>) -> Html<String> {
 pub async fn links(State(state): State<Arc<AppState>>) -> Html<String> {
     let links = state.environment.get_template("links.html").unwrap();
     let config = state.config.read().await;
-    Html(links.render(context! { links => Serde(&config.links) }).unwrap())
+    Html(
+        links
+            .render(context! { links => Serde(&config.links) })
+            .unwrap(),
+    )
 }
 
 pub async fn settings(State(state): State<Arc<AppState>>) -> Html<String> {
