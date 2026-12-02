@@ -14,8 +14,9 @@
     {
       devShells.${system}.default = pkgs.mkShell {
         packages = with pkgs; [
-          rustup
           bacon
+          kubernetes-helm
+          rustup
         ];
       };
     };
