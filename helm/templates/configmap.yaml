@@ -5,4 +5,4 @@ metadata:
   labels:
     {{- include "dashing.labels" . | nindent 4 }}
 data:
-  config.json: {{ .Values.config | toJson | quote }}
+  config.json: {{ merge (dict "server_name" .Values.config.serverName) (omit .Values.config "serverName") | toJson | quote }}
