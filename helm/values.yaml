@@ -34,3 +34,4 @@ config:
 gateway:
   class: ""
   hostnames: []
+  parentRefs: []
