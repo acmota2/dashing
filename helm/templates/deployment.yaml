@@ -36,7 +36,7 @@ spec:
             {{- toYaml .Values.resources | nindent 12 }}
           volumeMounts:
             - name: config
-              mountPath: /app/config.json
+              mountPath: /etc/dashing/config.json
               subPath: config.json
       {{- if .Values.imagePullSecrets }}
       imagePullSecrets:
