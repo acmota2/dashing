@@ -19,7 +19,7 @@ spec:
       initContainers:
         - name: init-seed
           image: busybox
-          command: ["sh", "-c", "test -f /data/config.json || cp /seed/config.json /data/config.json"]
+          command: ["sh", "-c", "test -f /data/config.json || cp /seed/config.json /data/config.json; chmod 666 /data/config.json"]
           volumeMounts:
             - name: config
               mountPath: /seed
