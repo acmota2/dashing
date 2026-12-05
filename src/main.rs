@@ -30,7 +30,7 @@ async fn main() {
     minijinja_embed::load_templates!(&mut environment);
     environment.add_function("current_year", || Utc::now().year().to_string());
     let assets =
-        ServeDir::new(std::env::var("ASSETS_PATH").unwrap_or_else(|_| "/assets".to_string()));
+        ServeDir::new(std::env::var("ASSETS_PATH").unwrap_or_else(|_| "./assets".to_string()));
 
     let config = match ServerConfig::load(&config_path) {
         Ok(cfg) => cfg,
