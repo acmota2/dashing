@@ -3,5 +3,5 @@ apiVersion: v2
 name: dashing
 description: A lightweight, self-hosted dashboard built with Rust and HTMX
 type: application
-version: 0.2.0
+version: 0.3.0
 appVersion: "0.2.0"

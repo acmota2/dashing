@@ -60,6 +60,4 @@ spec:
           configMap:
             name: {{ include "dashing.fullname" . }}-config
         - name: data
-          {{- if .Values.dataVolume.emptyDir }}
           emptyDir: {}
-          {{- end }}

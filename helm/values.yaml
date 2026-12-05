@@ -31,9 +31,6 @@ config:
   links: []
   sections: []
 
-dataVolume:
-  emptyDir: {}
-
 gateway:
   class: ""
   hostnames: []
