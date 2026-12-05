@@ -20,7 +20,9 @@ async fn graceful_shutdown_signal() {
 #[tokio::main]
 async fn main() {
     let config_path =
-        std::env::var("CONFIG_PATH").unwrap_or_else(|_| "/etc/dashing/config.json".to_string());
+        std::env::var("CONFIG_PATH").unwrap_or_else(|_| "/var/lib/dashing/config.json".to_string());
+
+    std::fs::create_dir_all("/var/lib/dashing").ok();
 
     tracing_subscriber::fmt()
         .with_max_level(tracing::Level::DEBUG)
