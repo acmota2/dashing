@@ -16,10 +16,22 @@ spec:
       labels:
         {{- include "dashing.selectorLabels" . | nindent 8 }}
     spec:
+      initContainers:
+        - name: init-seed
+          image: busybox
+          command: ["sh", "-c", "test -f /data/config.json || cp /seed/config.json /data/config.json"]
+          volumeMounts:
+            - name: config
+              mountPath: /seed
+            - name: data
+              mountPath: /data
       containers:
         - name: {{ include "dashing.name" . }}
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
+          env:
+            - name: CONFIG_PATH
+              value: /var/lib/dashing/config.json
           ports:
             - name: http
               containerPort: 8080
@@ -35,9 +47,8 @@ spec:
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
           volumeMounts:
-            - name: config
-              mountPath: /etc/dashing/config.json
-              subPath: config.json
+            - name: data
+              mountPath: /var/lib/dashing
       {{- if .Values.imagePullSecrets }}
       imagePullSecrets:
         {{- range .Values.imagePullSecrets }}
@@ -48,3 +59,7 @@ spec:
         - name: config
           configMap:
             name: {{ include "dashing.fullname" . }}-config
+        - name: data
+          {{- if .Values.dataVolume.emptyDir }}
+          emptyDir: {}
+          {{- end }}

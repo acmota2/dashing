@@ -3,7 +3,7 @@
 {{- end -}}
 
 {{- define "dashing.fullname" -}}
-{{- printf "%s-%s" .Release.Name (include "dashing.name" .) | trunc 63 | trimSuffix "-" -}}
+{{- .Release.Name -}}
 {{- end -}}
 
 {{- define "dashing.selectorLabels" -}}
