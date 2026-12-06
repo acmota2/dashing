@@ -5,7 +5,7 @@ edition = "2024"
 license = "MIT"
 
 [dependencies]
-axum = "0.8.4"
+axum = { version = "0.8.4", features = ["multipart"] }
 minijinja = { version = "3.1.0", features = ["serde"] }
 minijinja-embed = "3.1.0"
 serde = { version= "1.0.219", features = ["derive"] }
