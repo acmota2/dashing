@@ -24,7 +24,6 @@ a.bottom-item {
 button.bottom-item {
   background: none;
   color: white;
-  width: 100%;
   justify-content: flex-start;
   cursor: pointer;
 }

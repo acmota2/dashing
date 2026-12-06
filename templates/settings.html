@@ -1,16 +1,33 @@
 <section class="rounded-area main-section" id="settings-section">
   <textarea id="editor" name="json_content">{{ json_content }}</textarea>
 </section>
-<section class="rounded-area bottom-section" id="settings-buttons">
-  <button
-    class="bottom-item"
-    id="accept"
-    hx-post="/save-settings"
-    hx-include="#editor"
-    hx-target="#response-message"
-    hx-swap="innerHTML"
-  >
-    Save Changes
-  </button>
-  <div id="response-message"></div>
-</section>
+<div id="bottom-row">
+  <section class="rounded-area bottom-section" id="save-section">
+    <button
+      class="bottom-item settings-button"
+      id="accept"
+      hx-post="/save-settings"
+      hx-include="#editor"
+      hx-target="#save-message"
+      hx-swap="innerHTML"
+    >
+      Save Changes
+    </button>
+    <div id="save-message"></div>
+  </section>
+  <section class="rounded-area bottom-section" id="background-section">
+    <form
+      hx-post="/save-background"
+      hx-encoding="multipart/form-data"
+      hx-trigger="change from:input[type=file]"
+      hx-target="#background-message"
+      hx-swap="innerHTML"
+    >
+      <input type="file" id="background-file" name="background" accept="image/*" hidden />
+      <button type="button" class="bottom-item settings-button" id="background-button" onclick="document.getElementById('background-file').click()">
+        Change Background
+      </button>
+    </form>
+    <div id="background-message"></div>
+  </section>
+</div>

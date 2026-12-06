@@ -42,35 +42,66 @@ section#settings {
   height: 100%;
 }
 
-section#settings-buttons {
-  flex-shrink: 0;
-  padding-top: 1rem;
-  height: 90px;
-}
-
-#accept {
+.settings-button {
   background-color: rgba(150, 150, 150, 0.4);
-
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 10px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-
   padding: 12px 24px;
   cursor: pointer;
-
-  max-width: 200px;
-
+  width: auto;
+  max-width: 500px;
+  white-space: nowrap;
   transition:
     background-color 0.2s,
     transform 0.1s;
 }
 
-#accept:hover {
+.settings-button:hover {
   background-color: rgba(200, 200, 200, 0.6);
 }
 
-#accept:active {
+.settings-button:active {
   transform: scale(0.98);
+}
+
+#bottom-row {
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+  width: 100%;
+}
+
+#save-section,
+#background-section {
+  flex: 1 1 0%;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+}
+
+#save-message,
+#background-message {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+#save-message p,
+#background-message p {
+  overflow-wrap: break-word;
+  margin: 0;
+}
+
+@media (max-width: 460px) {
+  #bottom-row {
+    flex-direction: column;
+  }
+
+  #save-section,
+  #background-section {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 /* // Styles for the CodeMirror editor

@@ -18,7 +18,7 @@ a {
 body {
   display: flex;
   flex-direction: column;
-  background: #2596b0 url(/assets/img1.jpg) no-repeat center center fixed;
+  background: #2596b0 url(/background) no-repeat center center fixed;
   background-size: cover;
   padding: 12px;
   gap: 12px;
