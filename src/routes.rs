@@ -1,10 +1,8 @@
 use std::sync::Arc;
 
-use axum::{
-    extract::State,
-    http::StatusCode,
-    response::{Form, Html, IntoResponse, Json},
-};
+use axum::extract::State;
+use axum::http::StatusCode;
+use axum::response::{Form, Html, IntoResponse, Json};
 use minijinja::context;
 use minijinja::value::Serde;
 use serde::Deserialize;
