@@ -19,7 +19,7 @@ spec:
       initContainers:
         - name: init-seed
           image: busybox
-          command: ["sh", "-c", "test -f /data/config.json || cp /seed/config.json /data/config.json; chmod 666 /data/config.json"]
+          command: ["sh", "-c", "chmod 777 /data; test -f /data/config.json || cp /seed/config.json /data/config.json; chmod 666 /data/config.json"]
           volumeMounts:
             - name: config
               mountPath: /seed
@@ -60,4 +60,10 @@ spec:
           configMap:
             name: {{ include "dashing.fullname" . }}-config
         - name: data
-          emptyDir: {}
+          {{- if .Values.persistence.existingClaim }}
+          persistentVolumeClaim:
+            claimName: {{ .Values.persistence.existingClaim }}
+          {{- else }}
+          persistentVolumeClaim:
+            claimName: {{ include "dashing.fullname" . }}
+          {{- end }}

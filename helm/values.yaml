@@ -35,3 +35,10 @@ gateway:
   class: ""
   hostnames: []
   parentRefs: []
+
+persistence:
+  enabled: true
+  storageClass: ""
+  accessMode: ReadWriteOnce
+  size: 50Mi
+  existingClaim: ""
