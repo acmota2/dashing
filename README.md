@@ -2,7 +2,7 @@
 
 A lightweight, self-hosted dashboard built with Rust and HTMX, designed for simplicity and speed.
 
-![Homepage](./screenshots/home.png)
+![Homepage](./screenshots/homepage.png)
 ![Settings page](./screenshots/settings.png)
 
 ## Core Concepts
