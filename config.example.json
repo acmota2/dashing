@@ -1,0 +1,27 @@
+{
+  "server_name": "Home",
+  "links": [
+    {
+      "name": "Dashing",
+      "link": "https://github.com/acmota2/dashing",
+      "icon": "/assets/dashing.svg"
+    },
+    {
+      "name": "YouTube",
+      "link": "https://youtube.com",
+      "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/youtube.svg"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Management",
+      "utils": [
+        {
+          "name": "Proxmox",
+          "link": "https://pve.example.com",
+          "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/proxmox.svg"
+        }
+      ]
+    }
+  ]
+}
